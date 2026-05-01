@@ -2,7 +2,7 @@
 """
 Интерактивный чат с Яндекс.Станцией через Glagol WebSocket.
 Поддерживает транслит, persistent connection, лог в файл,
-определение голоса (Алиса / Захар / Кузя), стриминговые ответы.
+определение голоса, стриминговые ответы.
 
 Команды чата:
   /help           список команд
@@ -217,8 +217,8 @@ def send_and_capture(ws, glagol_token, text, max_wait=8.0):
 # Парсинг ответа
 # ============================================================================
 SPEAKER_NAMES = {
-    "zahar":               "Захар (Кузя)",
-    "zahar.gpu":           "Захар (Кузя)",
+    "zahar":               "Захар",
+    "zahar.gpu":           "Захар",
     "alyss":               "Алиса",
     "alyss.gpu":           "Алиса",
     "shitova":             "Алиса",
@@ -302,7 +302,7 @@ def format_alice_line(parsed):
             line += f"\n  {', '.join(parsed['directives'])}"
         return line
     if parsed["streaming"]:
-        return "Алиса: [стриминговый ответ — текст не передаётся, слушай колонку]"
+        return "Алиса: [стриминговый ответ, текст не передаётся]"
     if parsed["directives"]:
         return f"Алиса: [{', '.join(parsed['directives'])}]"
     if parsed["playing"] and parsed["player_title"]:
